@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>dive do 미니게임 아케이드</title>
+<meta name="description" content="AI로 하루 1스텝씩 만든 HTML5 미니게임 아케이드. 《하류인생》, 《우주 고양이 택배 대모험》을 설치 없이 웹에서 바로 플레이하세요.">
+<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f5f9" media="(prefers-color-scheme: light)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="dive do 미니게임 아케이드">
+<meta property="og:description" content="AI로 하루 1스텝씩 만든 HTML5 미니게임을 한 곳에. 설치 없이 웹에서 바로 플레이.">
+<meta property="og:image" content="https://thejmh.github.io/mini-games/assets/covers/haryu-life.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Cpath d='M14 26c0-6 5-10 11-10 3-4 11-4 14 0 6 0 11 4 11 10v8c0 8-7 14-18 14S14 42 14 34z' fill='%237df9ff'/%3E%3Ccircle cx='25' cy='30' r='3' fill='%230a0f1c'/%3E%3Ccircle cx='39' cy='30' r='3' fill='%230a0f1c'/%3E%3Cpath d='M28 38c2 2 6 2 8 0' stroke='%230a0f1c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: dark light;
+    --bg: #070b16;
+    --bg-glow-1: rgba(125, 249, 255, 0.10);
+    --bg-glow-2: rgba(255, 157, 226, 0.09);
+    --bg-glow-3: rgba(255, 215, 106, 0.07);
+    --panel: #101728;
+    --panel-2: #0c1322;
+    --line: rgba(160, 196, 255, 0.16);
+    --line-strong: rgba(160, 196, 255, 0.30);
+    --text: #eef2ff;
+    --muted: #9aa7c7;
+    --faint: #6f7c9c;
+    --accent: #7df9ff;
+    --accent-ink: #04202a;
+    --accent-2: #ffd76a;
+    --chip: rgba(125, 249, 255, 0.08);
+    --chip-hover: rgba(125, 249, 255, 0.18);
+    --chip-line: rgba(125, 249, 255, 0.28);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--line-strong);
+    --ribbon-bg: rgba(7, 11, 22, 0.78);
+    --ribbon-text: #9ffbff;
+    --cover-fade: linear-gradient(180deg, rgba(7, 11, 22, 0) 55%, rgba(7, 11, 22, 0.72) 100%);
+    --radius: 20px;
+    --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", "D2Coding", "Consolas", monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f5f9;
+      --bg-glow-1: rgba(0, 150, 180, 0.10);
+      --bg-glow-2: rgba(210, 80, 170, 0.08);
+      --bg-glow-3: rgba(230, 160, 0, 0.08);
+      --panel: #ffffff;
+      --panel-2: #ffffff;
+      --line: rgba(20, 30, 60, 0.10);
+      --line-strong: rgba(20, 30, 60, 0.22);
+      --text: #101828;
+      --muted: #5a6684;
+      --faint: #8a94ad;
+      --accent: #0a7c92;
+      --accent-ink: #ffffff;
+      --accent-2: #a86a00;
+      --chip: rgba(10, 124, 146, 0.07);
+      --chip-hover: rgba(10, 124, 146, 0.15);
+      --chip-line: rgba(10, 124, 146, 0.30);
+      --shadow: 0 8px 24px rgba(20, 30, 60, 0.08);
+      --shadow-hover: 0 18px 40px rgba(20, 30, 60, 0.16), 0 0 0 1px var(--line-strong);
+      --ribbon-bg: rgba(255, 255, 255, 0.86);
+      --ribbon-text: #0a6f82;
+      --cover-fade: linear-gradient(180deg, rgba(16, 24, 40, 0) 60%, rgba(16, 24, 40, 0.45) 100%);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    font-family: var(--font);
+    line-height: 1.6;
+    word-break: keep-all;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(60rem 32rem at 8% -8%, var(--bg-glow-1), transparent 62%),
+      radial-gradient(52rem 30rem at 96% 4%, var(--bg-glow-2), transparent 60%),
+      radial-gradient(48rem 28rem at 50% 110%, var(--bg-glow-3), transparent 62%);
+    background-attachment: fixed;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 56px; }
+  @media (min-width: 720px) { .wrap { padding: 44px 28px 72px; } }
+
+  /* ── 헤더 ─────────────────────────────── */
+  .top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    margin-bottom: clamp(28px, 5vw, 52px);
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-weight: 800; letter-spacing: 0.02em; text-decoration: none; font-size: 15px;
+  }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    background: var(--accent); color: var(--accent-ink);
+    font-size: 18px; line-height: 1;
+  }
+  .brand small {
+    font: 700 11px/1 var(--mono); letter-spacing: 0.14em;
+    color: var(--accent); border: 1px solid var(--chip-line); border-radius: 999px;
+    padding: 5px 8px;
+  }
+  .top-link {
+    font-size: 13.5px; font-weight: 600; color: var(--muted); text-decoration: none;
+    border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+    transition: border-color .15s, color .15s;
+  }
+  .top-link:hover, .top-link:focus-visible { color: var(--text); border-color: var(--line-strong); }
+
+  /* ── 히어로 ───────────────────────────── */
+  .hero { max-width: 720px; margin-bottom: clamp(24px, 4vw, 36px); }
+  .eyebrow {
+    display: inline-block; margin: 0 0 14px;
+    font: 700 12px/1 var(--mono); letter-spacing: 0.16em; color: var(--accent);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0 0 14px;
+    font-size: clamp(30px, 6.4vw, 52px);
+    line-height: 1.16;
+    letter-spacing: -0.03em;
+    font-weight: 850;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { margin: 0; color: var(--muted); font-size: clamp(15px, 2.4vw, 17.5px); }
+  .lede strong { color: var(--text); font-weight: 700; }
+  .stats {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none;
+  }
+  .stats li {
+    font-size: 13px; font-weight: 600; color: var(--muted);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+    background: var(--panel-2);
+  }
+  .stats b { color: var(--accent); font-weight: 800; }
+
+  /* ── 카드 그리드 ──────────────────────── */
+  .grid {
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
+    align-items: stretch;
+  }
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:not(.is-soon):hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+  .card:not(.is-soon):focus-within { box-shadow: var(--shadow-hover); }
+  .card-main {
+    display: block; text-decoration: none; color: inherit;
+    outline: none;
+  }
+  .card-main:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); border-radius: var(--radius); }
+  .cover {
+    position: relative; aspect-ratio: 16 / 9; background: var(--panel-2); overflow: hidden;
+  }
+  .cover img {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+    transition: transform .35s ease;
+  }
+  .card:not(.is-soon):hover .cover img { transform: scale(1.035); }
+  .cover::after {
+    content: ""; position: absolute; inset: 0; background: var(--cover-fade); pointer-events: none;
+  }
+  .ribbon {
+    position: absolute; z-index: 1; top: 12px; left: 12px;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 999px;
+    font: 700 11.5px/1 var(--mono); letter-spacing: 0.08em;
+    color: var(--ribbon-text);
+    background: var(--ribbon-bg);
+    border: 1px solid var(--chip-line);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .ribbon .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(125, 249, 255, 0.18);
+  }
+  .card.is-soon .ribbon { color: var(--muted); border-color: var(--line); }
+  .card.is-soon .ribbon .dot { background: var(--faint); box-shadow: none; }
+
+  .body { padding: 18px 18px 6px; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; }
+  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .card h2 {
+    margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 800;
+  }
+  .genre {
+    flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--accent);
+    font-family: var(--mono); letter-spacing: 0.02em;
+  }
+  .desc { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.62; }
+  .meta {
+    margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 10px;
+    font-size: 12.5px; color: var(--faint);
+  }
+  .meta li { display: inline-flex; align-items: center; gap: 6px; }
+  .meta li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: .8; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 14px 18px 18px; margin-top: auto; }
+  .chips a {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12.5px; font-weight: 700; text-decoration: none;
+    color: var(--text);
+    background: var(--chip);
+    border: 1px solid var(--chip-line);
+    border-radius: 999px; padding: 6px 11px;
+    transition: background .15s, border-color .15s, transform .15s;
+  }
+  .chips a:hover, .chips a:focus-visible { background: var(--chip-hover); border-color: var(--accent); }
+  .chips a:active { transform: scale(0.97); }
+  .chips a.is-latest { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+  .chips a.is-latest:hover, .chips a.is-latest:focus-visible { filter: brightness(1.08); background: var(--accent); }
+  .chips .go { color: var(--accent); border-style: dashed; background: transparent; }
+  .chips .go:hover, .chips .go:focus-visible { background: var(--chip); border-style: solid; }
+
+  /* ── 준비 중 카드 ─────────────────────── */
+  .card.is-soon { box-shadow: none; border-style: dashed; background: var(--panel-2); }
+  .card.is-soon .cover img, .card.is-soon .cover svg { display: block; width: 100%; height: 100%; }
+  .card.is-soon .desc { color: var(--faint); }
+  .soon-note {
+    margin: auto 18px 18px; padding: 10px 12px; border-radius: 12px;
+    font-size: 12.5px; font-weight: 700; color: var(--muted);
+    border: 1px dashed var(--line); display: flex; align-items: center; gap: 8px;
+  }
+  .soon-note .lock { font-size: 14px; }
+
+  /* ── 하단 ─────────────────────────────── */
+  footer {
+    margin-top: clamp(36px, 6vw, 56px); padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between;
+    font-size: 13px; color: var(--faint);
+  }
+  footer p { margin: 0; }
+  footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+  footer a:hover, footer a:focus-visible { color: var(--text); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="dive do 미니게임 아케이드 홈">
+      <span class="brand-mark" aria-hidden="true">🎮</span>
+      <span>dive do</span>
+      <small>ARCADE</small>
+    </a>
+    <a class="top-link" href="https://github.com/thejmh/mini-games" rel="noopener">GitHub ↗</a>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">AI로 하루 1스텝 게임 만들기</p>
+    <h1>dive do <em>미니게임</em> 아케이드</h1>
+    <p class="lede">AI와 함께 하루 한 스텝씩 만든 게임을 한 곳에 모았습니다. <strong>설치 없이, 폰에서도 바로 플레이.</strong></p>
+    <ul class="stats">
+      <li>지금 플레이 <b>2</b>종</li>
+      <li>공개 예정 <b>1</b>종</li>
+      <li><b>HTML5</b> · 외부 라이브러리 0</li>
+    </ul>
+  </section>
+
+  <main aria-label="게임 목록">
+    <div class="grid">
+
+      <!-- 1. 하류인생 -->
+      <article class="card">
+        <a class="card-main" href="./haryu-life/" aria-label="《하류인생》 플레이 — 최신 Day 4">
+          <div class="cover">
+            <span class="ribbon"><span class="dot" aria-hidden="true"></span>PLAYABLE · Day 1~4</span>
+            <img src="assets/covers/haryu-life.jpg" width="640" height="360" alt="《하류인생》 — 장군이 쏜 미사일을 손바닥으로 반사하는 화면" loading="lazy" decoding="async">
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h2>《하류인생》</h2>
+              <span class="genre">패링 액션</span>
+            </div>
+            <p class="desc">1인칭 시점에서 날아오는 술병·벽돌·칼·미사일을 맨손으로 쳐내는 B급 패링 액션. 탭·꾹·빠른 탭·반사로 4종을 받아치고 콤보로 점수를 쌓으세요.</p>
+            <ul class="meta">
+              <li>랜덤 4종 패링</li>
+              <li>레벨 가속</li>
+              <li>최고 점수 저장</li>
+            </ul>
+          </div>
+        </a>
+        <nav class="chips" aria-label="《하류인생》 회차 선택">
+          <a href="./haryu-life/day1.html">Day 1</a>
+          <a href="./haryu-life/day2.html">Day 2</a>
+          <a href="./haryu-life/day3.html">Day 3</a>
+          <a class="is-latest" href="./haryu-life/day4.html">Day 4 최신</a>
+        </nav>
+      </article>
+
+      <!-- 2. 우주 고양이 택배 대모험 -->
+      <article class="card">
+        <a class="card-main" href="./space-cat/" aria-label="《우주 고양이 택배 대모험》 플레이 — Day 5 FINAL">
+          <div class="cover">
+            <span class="ribbon"><span class="dot" aria-hidden="true"></span>PLAYABLE · Day 5 FINAL</span>
+            <img src="assets/covers/space-cat.jpg" width="640" height="360" alt="《우주 고양이 택배 대모험》 — 별빛 우주와 행성, 초승달" loading="lazy" decoding="async">
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h2>《우주 고양이 택배 대모험》</h2>
+              <span class="genre">아케이드</span>
+            </div>
+            <p class="desc">우주 고양이 택배 기사가 별빛 우주를 누비며 황금 별과 보너스 상자를 모읍니다. 에너지 실드와 별 자석으로 운석을 뚫고 배달을 완료하세요.</p>
+            <ul class="meta">
+              <li>에너지 실드 · 별 자석</li>
+              <li>9단계 레벨업</li>
+              <li>최고 점수 저장</li>
+            </ul>
+          </div>
+        </a>
+        <nav class="chips" aria-label="《우주 고양이 택배 대모험》 회차 선택">
+          <a href="./space-cat/day2.html">Day 2</a>
+          <a href="./space-cat/day3.html">Day 3</a>
+          <a href="./space-cat/day4.html">Day 4</a>
+          <a class="is-latest" href="./space-cat/day5.html">Day 5 FINAL</a>
+        </nav>
+      </article>
+
+      <!-- 3. 퇴근길 지하철 자리 사수전 (Coming Soon) -->
+      <article class="card is-soon" aria-disabled="true">
+        <div class="card-main" aria-label="《퇴근길 지하철 자리 사수전》 — 12월 28일 공개 예정 (아직 플레이할 수 없음)">
+          <div class="cover">
+            <span class="ribbon"><span class="dot" aria-hidden="true"></span>COMING SOON · 12/28 09:00</span>
+            <svg viewBox="0 0 640 360" role="img" aria-label="준비 중인 게임 자리 표시 그림">
+              <defs>
+                <linearGradient id="soonBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#16243d"/><stop offset="1" stop-color="#0b1424"/>
+                </linearGradient>
+                <pattern id="soonDots" width="26" height="26" patternUnits="userSpaceOnUse">
+                  <circle cx="3" cy="3" r="1.4" fill="#7df9ff" opacity=".16"/>
+                </pattern>
+              </defs>
+              <rect width="640" height="360" fill="url(#soonBg)"/>
+              <rect width="640" height="360" fill="url(#soonDots)"/>
+              <g opacity=".9" fill="none" stroke="#7df9ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                <!-- 지하철 좌석 -->
+                <rect x="205" y="128" width="230" height="112" rx="26"/>
+                <path d="M205 176 H435"/>
+                <rect x="243" y="96" width="52" height="34" rx="14"/>
+                <rect x="294" y="96" width="52" height="34" rx="14"/>
+                <rect x="345" y="96" width="52" height="34" rx="14"/>
+                <path d="M240 260 L226 292 M400 260 L414 292"/>
+              </g>
+              <g fill="#ffd76a" opacity=".95">
+                <circle cx="132" cy="112" r="9"/>
+                <circle cx="132" cy="152" r="9"/>
+                <circle cx="132" cy="192" r="9"/>
+              </g>
+            </svg>
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h2>《퇴근길 지하철 자리 사수전》</h2>
+              <span class="genre">신작</span>
+            </div>
+            <p class="desc">퇴근길 지하철, 앉을 자리를 사수할 시간. 12월 28일(월) 09:00에 쇼츠와 함께 공개됩니다.</p>
+          </div>
+        </div>
+        <p class="soon-note"><span class="lock" aria-hidden="true">🔒</span> 2026. 12. 28. (월) 09:00 공개 예정</p>
+      </article>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>dive do · 「AI로 하루 1스텝 게임 만들기」 시리즈에서 하루 1스텝씩 공개됩니다.</p>
+    <p><a href="https://github.com/thejmh/mini-games" rel="noopener">thejmh/mini-games</a> · GitHub Pages</p>
+  </footer>
+
+</div>
+</body>
+</html>
