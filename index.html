@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>dive do 미니게임 아케이드</title>
-<meta name="description" content="AI로 하루 1스텝씩 만든 HTML5 미니게임 아케이드. 《하류인생》, 《우주 고양이 택배 대모험》을 설치 없이 웹에서 바로 플레이하세요.">
+<meta name="description" content="AI로 하루 1스텝씩 만든 HTML5 미니게임 아케이드. 《하류인생》, 《우주 고양이 택배 대모험》, 《퇴근길 지하철 자리 사수전》을 설치 없이 웹에서 바로 플레이하세요.">
 <meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#f4f5f9" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="website">
@@ -268,9 +268,9 @@
     <h1>dive do <em>미니게임</em> 아케이드</h1>
     <p class="lede">AI와 함께 하루 한 스텝씩 만든 게임을 한 곳에 모았습니다. <strong>설치 없이, 폰에서도 바로 플레이.</strong></p>
     <ul class="stats">
-      <li>지금 플레이 <b>2</b>종</li>
-      <li>공개 예정 <b>1</b>종</li>
+      <li>지금 플레이 <b>3</b>종</li>
       <li><b>HTML5</b> · 외부 라이브러리 0</li>
+      <li>모바일 <b>9:16</b> 세로 화면</li>
     </ul>
   </section>
 
@@ -333,47 +333,29 @@
         </nav>
       </article>
 
-      <!-- 3. 퇴근길 지하철 자리 사수전 (Coming Soon) -->
-      <article class="card is-soon" aria-disabled="true">
-        <div class="card-main" aria-label="《퇴근길 지하철 자리 사수전》 — 12월 28일 공개 예정 (아직 플레이할 수 없음)">
+      <!-- 3. 퇴근길 지하철 자리 사수전 -->
+      <article class="card">
+        <a class="card-main" href="./subway-seat/day1.html" aria-label="《퇴근길 지하철 자리 사수전》 플레이 — Day 1">
           <div class="cover">
-            <span class="ribbon"><span class="dot" aria-hidden="true"></span>COMING SOON · 12/28 09:00</span>
-            <svg viewBox="0 0 640 360" role="img" aria-label="준비 중인 게임 자리 표시 그림">
-              <defs>
-                <linearGradient id="soonBg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#16243d"/><stop offset="1" stop-color="#0b1424"/>
-                </linearGradient>
-                <pattern id="soonDots" width="26" height="26" patternUnits="userSpaceOnUse">
-                  <circle cx="3" cy="3" r="1.4" fill="#7df9ff" opacity=".16"/>
-                </pattern>
-              </defs>
-              <rect width="640" height="360" fill="url(#soonBg)"/>
-              <rect width="640" height="360" fill="url(#soonDots)"/>
-              <g opacity=".9" fill="none" stroke="#7df9ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-                <!-- 지하철 좌석 -->
-                <rect x="205" y="128" width="230" height="112" rx="26"/>
-                <path d="M205 176 H435"/>
-                <rect x="243" y="96" width="52" height="34" rx="14"/>
-                <rect x="294" y="96" width="52" height="34" rx="14"/>
-                <rect x="345" y="96" width="52" height="34" rx="14"/>
-                <path d="M240 260 L226 292 M400 260 L414 292"/>
-              </g>
-              <g fill="#ffd76a" opacity=".95">
-                <circle cx="132" cy="112" r="9"/>
-                <circle cx="132" cy="152" r="9"/>
-                <circle cx="132" cy="192" r="9"/>
-              </g>
-            </svg>
+            <span class="ribbon"><span class="dot" aria-hidden="true"></span>PLAYABLE · Day 1</span>
+            <img src="assets/covers/subway-seat.jpg" width="640" height="360" alt="《퇴근길 지하철 자리 사수전》 — 2호선 7석 열차, 내릴 줄 알았지?! 페이크에 낚이면 하트 -1" loading="lazy" decoding="async">
           </div>
           <div class="body">
             <div class="title-row">
               <h2>《퇴근길 지하철 자리 사수전》</h2>
-              <span class="genre">신작</span>
+              <span class="genre">눈치 아케이드</span>
             </div>
-            <p class="desc">퇴근길 지하철, 앉을 자리를 사수할 시간. 12월 28일(월) 09:00에 쇼츠와 함께 공개됩니다.</p>
+            <p class="desc">퇴근길 2호선 7석 열차. 하차 시그널(지퍼·이어폰·폰·들썩)을 눈치 채고 문이 열리기 전 0.3초 안에 빈자리에 착석하는 순발력 아케이드. 페이크 “내릴 줄 알았지?!”를 조심하세요.</p>
+            <ul class="meta">
+              <li>7석 열차 · 시그널 4종</li>
+              <li>0.3초 착석 창</li>
+              <li>AUTO DEMO</li>
+            </ul>
           </div>
-        </div>
-        <p class="soon-note"><span class="lock" aria-hidden="true">🔒</span> 2026. 12. 28. (월) 09:00 공개 예정</p>
+        </a>
+        <nav class="chips" aria-label="《퇴근길 지하철 자리 사수전》 회차 선택">
+          <a class="is-latest" href="./subway-seat/day1.html">Day 1 최신</a>
+        </nav>
       </article>
 
     </div>

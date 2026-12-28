@@ -12,13 +12,14 @@
 | `/` (`index.html`) | 아케이드 허브 (이 페이지) | 공개 | `thejmh/mini-games` |
 | `/haryu-life/` | 《하류인생》 — B급 손바닥 패링 | **Day 1~4 공개** (`index.html` → Day 4) | `thejmh/haryu-life` |
 | `/space-cat/` | 《우주 고양이 택배 대모험》 — 우주 아케이드 | **Day 2~5 공개 (Day 5 FINAL)** | `thejmh/spacecatdelivery` |
-| `/subway-seat/` | 《퇴근길 지하철 자리 사수전》 | **예약 경로 — 미공개** | `work/subway-seat` |
+| `/subway-seat/` | 《퇴근길 지하철 자리 사수전》 — 7석 열차 눈치·순발력 아케이드 | **Day 1 공개** (`index.html` → Day 1) | `work/subway-seat` |
 
-### /subway-seat/ (예약 경로)
+### /subway-seat/
 
-- Day 1~5 공개 일정: **2026-12-28 ~ 2027-01-01, 매일 09:00 KST** (쇼츠 공개와 동시에).
-- 그 전까지 이 폴더에는 **아무 파일도 올리지 않습니다.** 허브에는 `COMING SOON · 12/28 09:00` 비활성 카드만 있습니다.
-- 공개 시작 후: `subway-seat/index.html`, `day1.html`…`dayN.html`, `assets/`를 이 경로에 복사하고 허브 카드의 `is-soon`을 떼고 링크를 켭니다.
+- 《퇴근길 지하철 자리 사수전》 — 퇴근길 2호선 7석 열차, 하차 시그널(지퍼·이어폰·폰·들썩)을 읽고 문이 열리기 전 0.3초 안에 빈자리에 착석하는 B급 아케이드.
+- **Day 1 공개**: <https://thejmh.github.io/mini-games/subway-seat/day1.html> · 랜딩 `subway-seat/` → `day1.html` 리다이렉트 · 커버 `subway-seat/assets/cover-day1.jpg`
+- 남은 공개 일정: **Day 2 (12/29) → Day 5 FINAL (2027-01-01), 매일 09:00 KST** (쇼츠 공개와 동시에).
+- 새 Day 공개 시: `cp work/subway-seat/dayN.html work/mini-games/subway-seat/` → `subway-seat/index.html`의 리다이렉트를 `dayN.html`로 변경 → 허브 카드 칩에 `Day N` 추가 → `main`·`gh-pages` 푸시.
 
 ## 기존 저장소와의 관계
 
