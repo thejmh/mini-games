@@ -18,6 +18,7 @@
 
 - 《퇴근길 지하철 자리 사수전》 — 퇴근길 2호선 7석 열차, 하차 시그널(지퍼·이어폰·폰·들썩)을 읽고 문이 열리기 전 0.3초 안에 빈자리에 착석하는 B급 아케이드.
 - **Day 1 공개**: <https://thejmh.github.io/mini-games/subway-seat/day1.html> · 랜딩 `subway-seat/` → `day1.html` 리다이렉트 · 커버 `subway-seat/assets/cover-day1.jpg`
+- **Day 1 쇼츠**: <https://youtube.com/shorts/HKFMkA7KSDQ> (채널 `dive do`, 2026-12-28 공개)
 - 남은 공개 일정: **Day 2 (12/29) → Day 5 FINAL (2027-01-01), 매일 09:00 KST** (쇼츠 공개와 동시에).
 - 새 Day 공개 시: `cp work/subway-seat/dayN.html work/mini-games/subway-seat/` → `subway-seat/index.html`의 리다이렉트를 `dayN.html`로 변경 → 허브 카드 칩에 `Day N` 추가 → `main`·`gh-pages` 푸시.
 
