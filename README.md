@@ -20,6 +20,7 @@
 - **Day 1 공개**: <https://thejmh.github.io/mini-games/subway-seat/day1.html> · 커버 `subway-seat/assets/cover-day1.jpg`
 - **Day 2 공개**: <https://thejmh.github.io/mini-games/subway-seat/day2.html> · 페이크 장인 낚시 & 양보 보너스 · 랜딩 `subway-seat/` → `day2.html` 리다이렉트 · 커버 `subway-seat/assets/cover-day2.jpg`
 - **Day 1 쇼츠**: <https://youtube.com/shorts/HKFMkA7KSDQ> (채널 `dive do`, 2026-12-28 공개)
+- **Day 2 쇼츠**: <https://youtube.com/shorts/tbpYb5mm_hk> (채널 `dive do`, 2026-12-29 공개)
 - 남은 공개 일정: **Day 3 (12/30) → Day 5 FINAL (2027-01-01), 매일 09:00 KST** (쇼츠 공개와 동시에).
 - 새 Day 공개 시: `cp work/subway-seat/dayN.html work/mini-games/subway-seat/` → `subway-seat/index.html`의 리다이렉트를 `dayN.html`로 변경 → 허브 카드 칩에 `Day N` 추가 → `main`·`gh-pages` 푸시.
 
