@@ -22,6 +22,7 @@
 - **Day 3 공개**: <https://thejmh.github.io/mini-games/subway-seat/day3.html> · 빌런 3종(백팩러·스피드 할머니·통화러) & 엉덩방아 · 랜딩 `subway-seat/` → `day3.html` 리다이렉트 · 커버 `subway-seat/assets/cover-day3.jpg`
 - **Day 1 쇼츠**: <https://youtube.com/shorts/HKFMkA7KSDQ> (채널 `dive do`, 2026-12-28 공개)
 - **Day 2 쇼츠**: <https://youtube.com/shorts/tbpYb5mm_hk> (채널 `dive do`, 2026-12-29 공개)
+- **Day 3 쇼츠**: <https://youtube.com/shorts/Qrlhh_aTx68> (채널 `dive do`, 2026-12-30 공개)
 - 남은 공개 일정: **Day 4 (12/31) → Day 5 FINAL (2027-01-01), 매일 09:00 KST** (쇼츠 공개와 동시에).
 - 새 Day 공개 시: `cp work/subway-seat/dayN.html work/mini-games/subway-seat/` → `subway-seat/index.html`의 리다이렉트를 `dayN.html`로 변경 → 허브 카드 칩에 `Day N` 추가 → `main`·`gh-pages` 푸시.
 
