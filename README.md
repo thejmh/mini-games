@@ -12,7 +12,7 @@
 | `/` (`index.html`) | 아케이드 허브 (이 페이지) | 공개 | `thejmh/mini-games` |
 | `/haryu-life/` | 《하류인생》 — B급 손바닥 패링 | **Day 1~4 공개** (`index.html` → Day 4) | `thejmh/haryu-life` |
 | `/space-cat/` | 《우주 고양이 택배 대모험》 — 우주 아케이드 | **Day 2~5 공개 (Day 5 FINAL)** | `thejmh/spacecatdelivery` |
-| `/subway-seat/` | 《퇴근길 지하철 자리 사수전》 — 7석 열차 눈치·순발력 아케이드 | **Day 1~3 공개** (`index.html` → Day 3) | `work/subway-seat` |
+| `/subway-seat/` | 《퇴근길 지하철 자리 사수전》 — 7석 열차 눈치·순발력 아케이드 | **Day 1~4 공개** (`index.html` → Day 4) | `work/subway-seat` |
 
 ### /subway-seat/
 
@@ -20,10 +20,11 @@
 - **Day 1 공개**: <https://thejmh.github.io/mini-games/subway-seat/day1.html> · 커버 `subway-seat/assets/cover-day1.jpg`
 - **Day 2 공개**: <https://thejmh.github.io/mini-games/subway-seat/day2.html> · 페이크 장인 낚시 & 양보 보너스 · 커버 `subway-seat/assets/cover-day2.jpg`
 - **Day 3 공개**: <https://thejmh.github.io/mini-games/subway-seat/day3.html> · 빌런 3종(백팩러·스피드 할머니·통화러) & 엉덩방아 · 랜딩 `subway-seat/` → `day3.html` 리다이렉트 · 커버 `subway-seat/assets/cover-day3.jpg`
+- **Day 4 공개**: <https://thejmh.github.io/mini-games/subway-seat/day4.html> · 급정거·환승 러시 & 최고 점수 저장 · 랜딩 `subway-seat/` → `day4.html` 리다이렉트 · 커버 `subway-seat/assets/cover-day4.jpg`
 - **Day 1 쇼츠**: <https://youtube.com/shorts/HKFMkA7KSDQ> (채널 `dive do`, 2026-12-28 공개)
 - **Day 2 쇼츠**: <https://youtube.com/shorts/tbpYb5mm_hk> (채널 `dive do`, 2026-12-29 공개)
 - **Day 3 쇼츠**: <https://youtube.com/shorts/Qrlhh_aTx68> (채널 `dive do`, 2026-12-30 공개)
-- 남은 공개 일정: **Day 4 (12/31) → Day 5 FINAL (2027-01-01), 매일 09:00 KST** (쇼츠 공개와 동시에).
+- 남은 공개 일정: **Day 5 FINAL (2027-01-01), 09:00 KST** (쇼츠 공개와 동시에).
 - 새 Day 공개 시: `cp work/subway-seat/dayN.html work/mini-games/subway-seat/` → `subway-seat/index.html`의 리다이렉트를 `dayN.html`로 변경 → 허브 카드 칩에 `Day N` 추가 → `main`·`gh-pages` 푸시.
 
 ## 기존 저장소와의 관계
