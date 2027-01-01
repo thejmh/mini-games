@@ -26,7 +26,7 @@
 - **Day 2 쇼츠**: <https://youtube.com/shorts/tbpYb5mm_hk> (채널 `dive do`, 2026-12-29 공개)
 - **Day 3 쇼츠**: <https://youtube.com/shorts/Qrlhh_aTx68> (채널 `dive do`, 2026-12-30 공개)
 - **Day 4 쇼츠**: <https://youtube.com/shorts/CjbLQYBG0qs> (채널 `dive do`, 2026-12-31 공개)
-- **Day 5 FINAL 쇼츠**: (2027-01-01 09:00 KST 공개 — URL 반영 대기)
+- **Day 5 FINAL 쇼츠**: <https://youtube.com/shorts/e_Up7pMJD6Q> (채널 `dive do`, 2027-01-01 공개) — 시리즈 완결 (Day 1~5)
 - 새 Day 공개 시: `cp work/subway-seat/dayN.html work/mini-games/subway-seat/` → `subway-seat/index.html`의 리다이렉트를 `dayN.html`로 변경 → 허브 카드 칩에 `Day N` 추가 → `main`·`gh-pages` 푸시.
 
 ## 기존 저장소와의 관계
