@@ -5,391 +5,596 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>dive do 미니게임 아케이드</title>
 <meta name="description" content="AI로 하루 1스텝씩 만든 HTML5 미니게임 아케이드. 《하류인생》, 《우주 고양이 택배 대모험》, 《퇴근길 지하철 자리 사수전》, 《꼬마야 비켜 줄게!》를 설치 없이 웹에서 바로 플레이하세요.">
-<meta name="theme-color" content="#0a0f1c" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f4f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" id="theme-color" content="#F7F9FC">
 <meta property="og:type" content="website">
 <meta property="og:title" content="dive do 미니게임 아케이드">
 <meta property="og:description" content="AI로 하루 1스텝씩 만든 HTML5 미니게임을 한 곳에. 설치 없이 웹에서 바로 플레이.">
 <meta property="og:image" content="https://thejmh.github.io/mini-games/assets/covers/haryu-life.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Cpath d='M14 26c0-6 5-10 11-10 3-4 11-4 14 0 6 0 11 4 11 10v8c0 8-7 14-18 14S14 42 14 34z' fill='%237df9ff'/%3E%3Ccircle cx='25' cy='30' r='3' fill='%230a0f1c'/%3E%3Ccircle cx='39' cy='30' r='3' fill='%230a0f1c'/%3E%3Cpath d='M28 38c2 2 6 2 8 0' stroke='%230a0f1c' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563EB'/%3E%3Cpath d='M20 21h24a11 11 0 0 1 10.8 13.2l-1.9 9.6a7.4 7.4 0 0 1-13.2 3.3L36.6 43h-9.2l-3.1 4.1a7.4 7.4 0 0 1-13.2-3.3l-1.9-9.6A11 11 0 0 1 20 21Z' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M21 29v8M17 33h8M40 30.5h.01M46 36.5h.01' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* 저장된 테마를 CSS 적용 전에 미리 반영해 첫 화면 깜빡임을 막는다. */
+(function(){
+  var KEY = 'dive-do-hub-theme';
+  var root = document.documentElement;
+  var pref = 'system';
+  try {
+    var saved = localStorage.getItem(KEY);
+    if (saved === 'light' || saved === 'dark' || saved === 'system') pref = saved;
+  } catch (e) {}
+  var dark = pref === 'dark' || (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  root.setAttribute('data-theme', dark ? 'dark' : 'light');
+  root.setAttribute('data-theme-pref', pref);
+  root.style.colorScheme = dark ? 'dark' : 'light';
+  var meta = document.getElementById('theme-color');
+  if (meta) meta.setAttribute('content', dark ? '#121821' : '#F7F9FC');
+})();
+</script>
 <style>
+  /* ── 디자인 토큰: 테마 B · 클린 모던 파스텔 (obsy 05 가이드라인 / offline-utils SeriesPalette) ── */
   :root {
-    color-scheme: dark light;
-    --bg: #070b16;
-    --bg-glow-1: rgba(125, 249, 255, 0.10);
-    --bg-glow-2: rgba(255, 157, 226, 0.09);
-    --bg-glow-3: rgba(255, 215, 106, 0.07);
-    --panel: #101728;
-    --panel-2: #0c1322;
-    --line: rgba(160, 196, 255, 0.16);
-    --line-strong: rgba(160, 196, 255, 0.30);
-    --text: #eef2ff;
-    --muted: #9aa7c7;
-    --faint: #6f7c9c;
-    --accent: #7df9ff;
-    --accent-ink: #04202a;
-    --accent-2: #ffd76a;
-    --chip: rgba(125, 249, 255, 0.08);
-    --chip-hover: rgba(125, 249, 255, 0.18);
-    --chip-line: rgba(125, 249, 255, 0.28);
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    --shadow-hover: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--line-strong);
-    --ribbon-bg: rgba(7, 11, 22, 0.78);
-    --ribbon-text: #9ffbff;
-    --cover-fade: linear-gradient(180deg, rgba(7, 11, 22, 0) 55%, rgba(7, 11, 22, 0.72) 100%);
-    --radius: 20px;
-    --font: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: ui-monospace, "SFMono-Regular", "D2Coding", "Consolas", monospace;
+    color-scheme: light;
+    --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, "Segoe UI", Roboto, sans-serif;
+    --r-card: 20px;
+    --r-media: 12px;
+    --r-control: 14px;
+    --r-chip: 999px;
+    --ease: cubic-bezier(.2, .6, .2, 1);
+
+    --bg: #F7F9FC;
+    --surface: #FFFFFF;
+    --surface-variant: #EAF0F8;
+    --primary: #2563EB;
+    --on-primary: #FFFFFF;
+    --primary-container: #EAF2FF;
+    --on-primary-container: #12306E;
+    --secondary: #0E7C86;
+    --on-secondary: #FFFFFF;
+    --secondary-container: #D7F0F3;
+    --on-secondary-container: #0B3A3F;
+    --accent: #FFAD9E;
+    --on-accent: #4A1F16;
+    --accent-container: #FFE7E2;
+    --on-accent-container: #4A1F16;
+    --text: #1B2432;
+    --text-2: #5A6577;
+    --text-3: #A3ADBB;
+    --border: #DDE5EF;
+    --outline: #7E899B;
+    --success: #1E7A4C;
+    --on-success: #FFFFFF;
+    --success-container: #E3F5EA;
+    --on-success-container: #145C39;
+    --warning: #96600A;
+    --error: #C92A2A;
   }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f4f5f9;
-      --bg-glow-1: rgba(0, 150, 180, 0.10);
-      --bg-glow-2: rgba(210, 80, 170, 0.08);
-      --bg-glow-3: rgba(230, 160, 0, 0.08);
-      --panel: #ffffff;
-      --panel-2: #ffffff;
-      --line: rgba(20, 30, 60, 0.10);
-      --line-strong: rgba(20, 30, 60, 0.22);
-      --text: #101828;
-      --muted: #5a6684;
-      --faint: #8a94ad;
-      --accent: #0a7c92;
-      --accent-ink: #ffffff;
-      --accent-2: #a86a00;
-      --chip: rgba(10, 124, 146, 0.07);
-      --chip-hover: rgba(10, 124, 146, 0.15);
-      --chip-line: rgba(10, 124, 146, 0.30);
-      --shadow: 0 8px 24px rgba(20, 30, 60, 0.08);
-      --shadow-hover: 0 18px 40px rgba(20, 30, 60, 0.16), 0 0 0 1px var(--line-strong);
-      --ribbon-bg: rgba(255, 255, 255, 0.86);
-      --ribbon-text: #0a6f82;
-      --cover-fade: linear-gradient(180deg, rgba(16, 24, 40, 0) 60%, rgba(16, 24, 40, 0.45) 100%);
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121821;
+    --surface: #1B2432;
+    --surface-variant: #243044;
+    --primary: #7AA8FF;
+    --on-primary: #0B1B3A;
+    --primary-container: #1E3358;
+    --on-primary-container: #D6E3FF;
+    --secondary: #6FD3DD;
+    --on-secondary: #062A2E;
+    --secondary-container: #12414A;
+    --on-secondary-container: #CBEEF2;
+    --accent: #FFB4A2;
+    --on-accent: #431407;
+    --accent-container: #4A2A24;
+    --on-accent-container: #FFD6CC;
+    --text: #EEF2F8;
+    --text-2: #B6C0D1;
+    --text-3: #6E7A8D;
+    --border: #2E3A4F;
+    --outline: #74839A;
+    --success: #69DB7C;
+    --on-success: #0B2E17;
+    --success-container: #1C3A2A;
+    --on-success-container: #A6EDB6;
+    --warning: #FFD43B;
+    --error: #FF8787;
+  }
+  /* 스크립트 없이도 시스템 다크 모드를 따른다. */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      color-scheme: dark;
+      --bg: #121821;
+      --surface: #1B2432;
+      --surface-variant: #243044;
+      --primary: #7AA8FF;
+      --on-primary: #0B1B3A;
+      --primary-container: #1E3358;
+      --on-primary-container: #D6E3FF;
+      --secondary: #6FD3DD;
+      --on-secondary: #062A2E;
+      --secondary-container: #12414A;
+      --on-secondary-container: #CBEEF2;
+      --accent: #FFB4A2;
+      --on-accent: #431407;
+      --accent-container: #4A2A24;
+      --on-accent-container: #FFD6CC;
+      --text: #EEF2F8;
+      --text-2: #B6C0D1;
+      --text-3: #6E7A8D;
+      --border: #2E3A4F;
+      --outline: #74839A;
+      --success: #69DB7C;
+      --on-success: #0B2E17;
+      --success-container: #1C3A2A;
+      --on-success-container: #A6EDB6;
+      --warning: #FFD43B;
+      --error: #FF8787;
     }
   }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+
+  /* ── 기초 ─────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   body {
     margin: 0;
     min-height: 100vh;
+    background: var(--bg);
     color: var(--text);
     font-family: var(--font);
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
     word-break: keep-all;
-    background-color: var(--bg);
-    background-image:
-      radial-gradient(60rem 32rem at 8% -8%, var(--bg-glow-1), transparent 62%),
-      radial-gradient(52rem 30rem at 96% 4%, var(--bg-glow-2), transparent 60%),
-      radial-gradient(48rem 28rem at 50% 110%, var(--bg-glow-3), transparent 62%);
-    background-attachment: fixed;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color .2s var(--ease), color .2s var(--ease);
   }
   a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 56px; }
-  @media (min-width: 720px) { .wrap { padding: 44px 28px 72px; } }
+  img { max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute; left: 16px; top: -64px; z-index: 20;
+    padding: 10px 16px; border-radius: 12px;
+    background: var(--primary); color: var(--on-primary);
+    font-size: 14px; font-weight: 700; text-decoration: none;
+    transition: top .15s var(--ease);
+  }
+  .skip:focus { top: 12px; }
 
-  /* ── 헤더 ─────────────────────────────── */
+  .wrap {
+    width: 100%; max-width: 1120px; margin: 0 auto;
+    padding: 16px 20px 48px;
+  }
+  @media (min-width: 720px) { .wrap { padding: 28px 32px 64px; } }
+  @media (min-width: 1440px) { .wrap { max-width: 1200px; } }
+
+  /* ── 상단 바 ──────────────────────────── */
   .top {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    margin-bottom: clamp(28px, 5vw, 52px);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand github" "theme theme";
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
   }
   .brand {
+    grid-area: brand; justify-self: start;
     display: inline-flex; align-items: center; gap: 10px;
-    font-weight: 800; letter-spacing: 0.02em; text-decoration: none; font-size: 15px;
+    min-height: 44px; padding: 4px 6px 4px 4px; margin-left: -4px;
+    border-radius: var(--r-control); text-decoration: none; color: var(--text);
   }
   .brand-mark {
-    width: 34px; height: 34px; border-radius: 10px; flex: 0 0 auto;
-    display: grid; place-items: center;
-    background: var(--accent); color: var(--accent-ink);
-    font-size: 18px; line-height: 1;
+    display: grid; place-items: center; flex: 0 0 auto;
+    width: 36px; height: 36px; border-radius: 12px;
+    background: var(--primary); color: var(--on-primary);
   }
-  .brand small {
-    font: 700 11px/1 var(--mono); letter-spacing: 0.14em;
-    color: var(--accent); border: 1px solid var(--chip-line); border-radius: 999px;
-    padding: 5px 8px;
+  .brand-mark svg { display: block; width: 22px; height: 22px; }
+  .brand-name { font-size: 17px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+  .brand-tag {
+    display: inline-flex; align-items: center; padding: 4px 9px;
+    border-radius: var(--r-chip);
+    background: var(--primary-container); color: var(--on-primary-container);
+    font-size: 12px; font-weight: 700; line-height: 1.2; letter-spacing: 0.08em;
   }
-  .top-link {
-    font-size: 13.5px; font-weight: 600; color: var(--muted); text-decoration: none;
-    border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
-    transition: border-color .15s, color .15s;
+  .gh-link {
+    grid-area: github; justify-self: end;
+    display: inline-flex; align-items: center; gap: 7px;
+    min-height: 44px; padding: 0 14px; border-radius: var(--r-control);
+    border: 1px solid var(--outline); background: var(--surface); color: var(--text);
+    font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0; text-decoration: none;
+    transition: background-color .15s var(--ease), transform .1s var(--ease);
   }
-  .top-link:hover, .top-link:focus-visible { color: var(--text); border-color: var(--line-strong); }
+  .gh-link svg { width: 18px; height: 18px; flex: 0 0 auto; }
+  .gh-link:hover { background: var(--surface-variant); }
+  .gh-link:active { transform: scale(0.98); }
+
+  .theme-wrap { grid-area: theme; display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .theme-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .theme-switch {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;
+    width: 100%; padding: 3px;
+    background: var(--surface-variant); border: 1px solid var(--outline);
+    border-radius: var(--r-chip);
+  }
+  .theme-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 10px; border: 0; border-radius: var(--r-chip);
+    background: transparent; color: var(--text-2);
+    font: inherit; font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0;
+    white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: background-color .15s var(--ease), color .15s var(--ease), transform .1s var(--ease);
+  }
+  .theme-btn .check { width: 16px; height: 16px; flex: 0 0 auto; opacity: 0; transition: opacity .15s var(--ease); }
+  .theme-btn:hover { background: var(--surface); color: var(--text); }
+  .theme-btn:active { transform: scale(0.98); }
+  .theme-btn[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+  .theme-btn[aria-pressed="true"] .check { opacity: 1; }
+  .theme-btn[aria-pressed="true"]:hover { background: var(--primary); color: var(--on-primary); }
+
+  @media (min-width: 760px) {
+    .top {
+      grid-template-columns: auto 1fr auto auto;
+      grid-template-areas: "brand . theme github";
+      column-gap: 16px;
+      margin-bottom: 32px;
+    }
+    .theme-wrap { justify-self: end; }
+    .theme-label {
+      position: static; width: auto; height: auto; overflow: visible; clip: auto;
+      font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--text-2); white-space: nowrap;
+    }
+    .theme-switch { display: inline-flex; width: auto; }
+    .theme-btn { min-height: 36px; padding: 0 14px; }
+  }
 
   /* ── 히어로 ───────────────────────────── */
-  .hero { max-width: 720px; margin-bottom: clamp(24px, 4vw, 36px); }
+  .hero { margin: 0 0 24px; max-width: 680px; }
   .eyebrow {
-    display: inline-block; margin: 0 0 14px;
-    font: 700 12px/1 var(--mono); letter-spacing: 0.16em; color: var(--accent);
-    text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px;
+    font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: 0; color: var(--primary);
   }
+  .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: 0 0 auto; }
   h1 {
-    margin: 0 0 14px;
-    font-size: clamp(30px, 6.4vw, 52px);
-    line-height: 1.16;
-    letter-spacing: -0.03em;
-    font-weight: 850;
+    margin: 0 0 10px;
+    font-size: clamp(28px, 7vw, 40px); line-height: 1.22; letter-spacing: -0.02em; font-weight: 700;
+    color: var(--text); text-wrap: balance;
   }
-  h1 em { font-style: normal; color: var(--accent); }
-  .lede { margin: 0; color: var(--muted); font-size: clamp(15px, 2.4vw, 17.5px); }
-  .lede strong { color: var(--text); font-weight: 700; }
-  .stats {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none;
-  }
+  h1 .hl { color: var(--primary); }
+  .lede { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-2); text-wrap: pretty; }
+  .lede strong { color: var(--text); font-weight: 600; }
+  .stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
   .stats li {
-    font-size: 13px; font-weight: 600; color: var(--muted);
-    border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
-    background: var(--panel-2);
+    display: inline-block; padding: 6px 12px; border-radius: var(--r-chip);
+    background: var(--surface-variant); color: var(--text-2);
+    font-size: 12.5px; font-weight: 500; line-height: 1.4; letter-spacing: 0;
   }
-  .stats b { color: var(--accent); font-weight: 800; }
+  .stats b { color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+  @media (min-width: 760px) {
+    .hero { margin-bottom: 32px; }
+    .lede { font-size: 16px; }
+  }
+
+  /* ── 섹션 헤더 ────────────────────────── */
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+  .section-title { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em; }
+  .section-note { margin: 0; font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: 0; color: var(--text-2); font-variant-numeric: tabular-nums; }
 
   /* ── 카드 그리드 ──────────────────────── */
-  .grid {
-    display: grid; gap: 20px;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
-    align-items: stretch;
-  }
-  .card {
-    position: relative; display: flex; flex-direction: column;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-  }
-  .card:not(.is-soon):hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
-  .card:not(.is-soon):focus-within { box-shadow: var(--shadow-hover); }
-  .card-main {
-    display: block; text-decoration: none; color: inherit;
-    outline: none;
-  }
-  .card-main:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); border-radius: var(--radius); }
-  .cover {
-    position: relative; aspect-ratio: 16 / 9; background: var(--panel-2); overflow: hidden;
-  }
-  .cover img {
-    display: block; width: 100%; height: 100%; object-fit: cover;
-    transition: transform .35s ease;
-  }
-  .card:not(.is-soon):hover .cover img { transform: scale(1.035); }
-  .cover::after {
-    content: ""; position: absolute; inset: 0; background: var(--cover-fade); pointer-events: none;
-  }
-  .ribbon {
-    position: absolute; z-index: 1; top: 12px; left: 12px;
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 5px 10px; border-radius: 999px;
-    font: 700 11.5px/1 var(--mono); letter-spacing: 0.08em;
-    color: var(--ribbon-text);
-    background: var(--ribbon-bg);
-    border: 1px solid var(--chip-line);
-    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-  }
-  .ribbon .dot {
-    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
-    box-shadow: 0 0 0 3px rgba(125, 249, 255, 0.18);
-  }
-  .card.is-soon .ribbon { color: var(--muted); border-color: var(--line); }
-  .card.is-soon .ribbon .dot { background: var(--faint); box-shadow: none; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  @media (min-width: 680px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+  @media (min-width: 1280px) { .grid { gap: 24px; } }
 
-  .body { padding: 18px 18px 6px; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; }
-  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-  .card h2 {
-    margin: 0; font-size: 20px; line-height: 1.3; letter-spacing: -0.02em; font-weight: 800;
+  .card {
+    position: relative; display: flex; flex-direction: column; min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    overflow: hidden;
+    transition: border-color .18s var(--ease), transform .1s var(--ease);
   }
+  @media (hover: hover) { .card:hover { border-color: var(--primary); } }
+  .card:active { transform: scale(0.99); }
+  .card-main { display: block; color: inherit; text-decoration: none; outline: none; }
+  .card-main:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: var(--r-card); }
+
+  .cover {
+    position: relative; margin: 8px 8px 0; aspect-ratio: 16 / 9;
+    border-radius: var(--r-media); overflow: hidden; background: var(--surface-variant);
+  }
+  .cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s var(--ease); }
+  @media (hover: hover) { .card:hover .cover img { transform: scale(1.03); } }
+
+  .badges {
+    position: absolute; top: 10px; left: 10px; right: 10px;
+    display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: var(--r-chip);
+    font-size: 12px; font-weight: 700; line-height: 1.25; letter-spacing: 0;
+  }
+  .badge-play { background: var(--success-container); color: var(--on-success-container); }
+  .badge-play .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); flex: 0 0 auto; }
+  .badge-new { background: var(--accent); color: var(--on-accent); letter-spacing: 0.04em; }
+
+  .body { display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; padding: 16px 20px 12px; }
+  .title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .card h3 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; color: var(--text); text-wrap: balance; }
   .genre {
-    flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--accent);
-    font-family: var(--mono); letter-spacing: 0.02em;
+    flex: 0 0 auto; display: inline-flex; align-items: center; margin-top: 2px;
+    padding: 4px 10px; border-radius: var(--r-chip);
+    background: var(--secondary-container); color: var(--on-secondary-container);
+    font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0;
   }
-  .desc { margin: 0; color: var(--muted); font-size: 14.5px; line-height: 1.62; }
+  .desc { margin: 0; color: var(--text-2); font-size: 15px; line-height: 1.62; letter-spacing: -0.005em; text-wrap: pretty; }
   .meta {
-    margin: 2px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 10px;
-    font-size: 12.5px; color: var(--faint);
+    display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 2px 0 0; padding: 0; list-style: none;
+    color: var(--text-2); font-size: 13px; font-weight: 500; line-height: 1.5; letter-spacing: 0;
   }
   .meta li { display: inline-flex; align-items: center; gap: 6px; }
-  .meta li::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: .8; }
+  .meta svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--primary); }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 7px; padding: 14px 18px 18px; margin-top: auto; }
-  .chips a {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 12.5px; font-weight: 700; text-decoration: none;
-    color: var(--text);
-    background: var(--chip);
-    border: 1px solid var(--chip-line);
-    border-radius: 999px; padding: 6px 11px;
-    transition: background .15s, border-color .15s, transform .15s;
+  /* ── 회차·쇼츠 칩 ─────────────────────── */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding: 8px 20px 20px; }
+  .chip {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 14px; border-radius: var(--r-chip);
+    border: 1px solid var(--outline); background: var(--surface); color: var(--text);
+    font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0; text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .1s var(--ease), filter .15s var(--ease);
   }
-  .chips a:hover, .chips a:focus-visible { background: var(--chip-hover); border-color: var(--accent); }
-  .chips a:active { transform: scale(0.97); }
-  .chips a.is-latest { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
-  .chips a.is-latest:hover, .chips a.is-latest:focus-visible { filter: brightness(1.08); background: var(--accent); }
-  .chips .go { color: var(--accent); border-style: dashed; background: transparent; }
-  .chips .go:hover, .chips .go:focus-visible { background: var(--chip); border-style: solid; }
-
-  /* ── 준비 중 카드 ─────────────────────── */
-  .card.is-soon { box-shadow: none; border-style: dashed; background: var(--panel-2); }
-  .card.is-soon .cover img, .card.is-soon .cover svg { display: block; width: 100%; height: 100%; }
-  .card.is-soon .desc { color: var(--faint); }
-  .soon-note {
-    margin: auto 18px 18px; padding: 10px 12px; border-radius: 12px;
-    font-size: 12.5px; font-weight: 700; color: var(--muted);
-    border: 1px dashed var(--line); display: flex; align-items: center; gap: 8px;
+  .chip svg { width: 14px; height: 14px; flex: 0 0 auto; }
+  .chip:hover { background: var(--surface-variant); }
+  .chip:active { transform: scale(0.98); }
+  .chip--ext { background: var(--surface-variant); }
+  .chip--ext:hover { background: var(--surface); border-color: var(--primary); }
+  .chip--ext svg { color: var(--primary); }
+  .chip--latest { background: var(--primary); border-color: var(--primary); color: var(--on-primary); font-weight: 700; }
+  .chip--latest:hover { background: var(--primary); border-color: var(--primary); filter: brightness(0.94); }
+  @media (min-width: 1024px) {
+    .chip { min-height: 36px; }
   }
-  .soon-note .lock { font-size: 14px; }
 
-  /* ── 하단 ─────────────────────────────── */
+  /* ── 푸터 ─────────────────────────────── */
   footer {
-    margin-top: clamp(36px, 6vw, 56px); padding-top: 22px;
-    border-top: 1px solid var(--line);
-    display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between;
-    font-size: 13px; color: var(--faint);
+    margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+    color: var(--text-2); font-size: 13px; line-height: 1.6; letter-spacing: 0;
   }
   footer p { margin: 0; }
-  footer a { color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
-  footer a:hover, footer a:focus-visible { color: var(--text); }
+  footer a {
+    color: var(--primary); font-weight: 600; text-decoration: underline;
+    text-underline-offset: 2px; text-decoration-thickness: 1px; border-radius: 4px;
+  }
+  footer a:hover { text-decoration-thickness: 2px; }
+  @media (min-width: 760px) { footer { margin-top: 56px; } }
+
+  /* ── 모션 선호 ────────────────────────── */
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; animation: none !important; }
+    *, *::before, *::after {
+      animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important; scroll-behavior: auto !important;
+    }
+    .card:active, .chip:active, .theme-btn:active, .gh-link:active { transform: none; }
+    .card:hover .cover img { transform: none; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
 <div class="wrap">
 
   <header class="top">
     <a class="brand" href="./" aria-label="dive do 미니게임 아케이드 홈">
-      <span class="brand-mark" aria-hidden="true">🎮</span>
-      <span>dive do</span>
-      <small>ARCADE</small>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7h11a4.5 4.5 0 0 1 4.4 5.4l-.8 4a3.2 3.2 0 0 1-5.7 1.4L14 16h-4l-1.4 1.8a3.2 3.2 0 0 1-5.7-1.4l-.8-4A4.5 4.5 0 0 1 6.5 7Z"/><path d="M8 11v2M7 12h2M15.5 11.5h.01M17.5 13.5h.01"/></svg>
+      </span>
+      <span class="brand-name">dive do</span>
+      <span class="brand-tag">ARCADE</span>
     </a>
-    <a class="top-link" href="https://github.com/thejmh/mini-games" rel="noopener">GitHub ↗</a>
+
+    <div class="theme-wrap">
+      <span class="theme-label" id="theme-label">화면 테마</span>
+      <div class="theme-switch" role="group" aria-labelledby="theme-label">
+        <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true" aria-label="시스템 설정에 따름">
+          <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span>시스템</span>
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false" aria-label="밝은 화면">
+          <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span>밝게</span>
+        </button>
+        <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false" aria-label="어두운 화면">
+          <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          <span>어둡게</span>
+        </button>
+      </div>
+    </div>
+
+    <a class="gh-link" href="https://github.com/thejmh/mini-games" rel="noopener" aria-label="thejmh/mini-games GitHub 저장소">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      <span>GitHub</span>
+    </a>
   </header>
 
-  <section class="hero">
-    <p class="eyebrow">AI로 하루 1스텝 게임 만들기</p>
-    <h1>dive do <em>미니게임</em> 아케이드</h1>
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>AI로 하루 1스텝 게임 만들기</p>
+    <h1 id="page-title">dive do <span class="hl">미니게임</span> 아케이드</h1>
     <p class="lede">AI와 함께 하루 한 스텝씩 만든 게임을 한 곳에 모았습니다. <strong>설치 없이, 폰에서도 바로 플레이.</strong></p>
-    <ul class="stats">
+    <ul class="stats" aria-label="아케이드 요약">
       <li>지금 플레이 <b>4</b>종</li>
       <li><b>HTML5</b> · 외부 라이브러리 0</li>
       <li>모바일 <b>9:16</b> 세로 화면</li>
     </ul>
   </section>
 
-  <main aria-label="게임 목록">
+  <main id="main" tabindex="-1" aria-label="게임 목록">
+    <div class="section-head">
+      <h2 class="section-title">지금 플레이</h2>
+      <p class="section-note">최신순 · 4종</p>
+    </div>
+
     <div class="grid">
 
-      <!-- 1. 하류인생 -->
-      <article class="card">
-        <a class="card-main" href="./haryu-life/" aria-label="《하류인생》 플레이 — 최신 Day 4">
-          <div class="cover">
-            <span class="ribbon"><span class="dot" aria-hidden="true"></span>PLAYABLE · Day 1~4</span>
-            <img src="assets/covers/haryu-life.jpg" width="640" height="360" alt="《하류인생》 — 장군이 쏜 미사일을 손바닥으로 반사하는 화면" loading="lazy" decoding="async">
-          </div>
-          <div class="body">
-            <div class="title-row">
-              <h2>《하류인생》</h2>
-              <span class="genre">패링 액션</span>
-            </div>
-            <p class="desc">1인칭 시점에서 날아오는 술병·벽돌·칼·미사일을 맨손으로 쳐내는 B급 패링 액션. 탭·꾹·빠른 탭·반사로 4종을 받아치고 콤보로 점수를 쌓으세요.</p>
-            <ul class="meta">
-              <li>랜덤 4종 패링</li>
-              <li>레벨 가속</li>
-              <li>최고 점수 저장</li>
-            </ul>
-          </div>
-        </a>
-        <nav class="chips" aria-label="《하류인생》 회차 선택">
-          <a href="./haryu-life/day1.html">Day 1</a>
-          <a href="./haryu-life/day2.html">Day 2</a>
-          <a href="./haryu-life/day3.html">Day 3</a>
-          <a class="is-latest" href="./haryu-life/day4.html">Day 4 최신</a>
-        </nav>
-      </article>
-
-      <!-- 2. 우주 고양이 택배 대모험 -->
-      <article class="card">
-        <a class="card-main" href="./space-cat/" aria-label="《우주 고양이 택배 대모험》 플레이 — Day 5 FINAL">
-          <div class="cover">
-            <span class="ribbon"><span class="dot" aria-hidden="true"></span>PLAYABLE · Day 5 FINAL</span>
-            <img src="assets/covers/space-cat.jpg" width="640" height="360" alt="《우주 고양이 택배 대모험》 — 별빛 우주와 행성, 초승달" loading="lazy" decoding="async">
-          </div>
-          <div class="body">
-            <div class="title-row">
-              <h2>《우주 고양이 택배 대모험》</h2>
-              <span class="genre">아케이드</span>
-            </div>
-            <p class="desc">우주 고양이 택배 기사가 별빛 우주를 누비며 황금 별과 보너스 상자를 모읍니다. 에너지 실드와 별 자석으로 운석을 뚫고 배달을 완료하세요.</p>
-            <ul class="meta">
-              <li>에너지 실드 · 별 자석</li>
-              <li>9단계 레벨업</li>
-              <li>최고 점수 저장</li>
-            </ul>
-          </div>
-        </a>
-        <nav class="chips" aria-label="《우주 고양이 택배 대모험》 회차 선택">
-          <a href="./space-cat/day2.html">Day 2</a>
-          <a href="./space-cat/day3.html">Day 3</a>
-          <a href="./space-cat/day4.html">Day 4</a>
-          <a class="is-latest" href="./space-cat/day5.html">Day 5 FINAL</a>
-        </nav>
-      </article>
-
-      <!-- 3. 퇴근길 지하철 자리 사수전 -->
-      <article class="card">
-        <a class="card-main" href="./subway-seat/" aria-label="《퇴근길 지하철 자리 사수전》 플레이 — 최신 Day 5 FINAL">
-          <div class="cover">
-            <span class="ribbon"><span class="dot" aria-hidden="true"></span>PLAYABLE · Day 1~5 완결 플레이 가능</span>
-            <img src="assets/covers/subway-seat-day1.jpg" width="640" height="360" alt="《퇴근길 지하철 자리 사수전》 — 2호선 7석 열차, 내릴 줄 알았지?! 페이크에 낚이면 하트 -1" loading="lazy" decoding="async">
-          </div>
-          <div class="body">
-            <div class="title-row">
-              <h2>《퇴근길 지하철 자리 사수전》</h2>
-              <span class="genre">눈치 아케이드</span>
-            </div>
-            <p class="desc">퇴근길 2호선 7석 열차. 하차 시그널(지퍼·이어폰·폰·들썩)을 눈치 채고 문이 열리기 전 0.3초 안에 빈자리에 착석하는 순발력 아케이드. 페이크 “내릴 줄 알았지?!”를 조심하세요. Day 2부터 페이크 장인 낚시와 양보 보너스(하트 +1·점수 ×2)가, Day 3부터 빌런 3종(백팩러·스피드 할머니·통화러)과 엉덩방아가, Day 4부터 5초마다 레벨 업·급정거·환승 러시와 최고 점수 자동 저장이, Day 5 FINAL에서는 타이틀 화면·지하철 안내방송·종점 완주가 추가됩니다.</p>
-            <ul class="meta">
-              <li>7석 열차 · 시그널 4종</li>
-              <li>0.3초 착석 창</li>
-              <li>AUTO DEMO</li>
-            </ul>
-          </div>
-        </a>
-        <nav class="chips" aria-label="《퇴근길 지하철 자리 사수전》 회차 선택">
-          <a href="./subway-seat/day1.html">Day 1</a>
-          <a href="./subway-seat/day2.html">Day 2</a>
-          <a href="./subway-seat/day3.html">Day 3</a>
-          <a href="./subway-seat/day4.html">Day 4</a>
-          <a class="is-latest" href="./subway-seat/day5.html">Day 5 FINAL 최신</a>
-          <a class="go" href="https://youtube.com/shorts/HKFMkA7KSDQ" target="_blank" rel="noopener">▶ Day 1 쇼츠</a>
-          <a class="go" href="https://youtube.com/shorts/tbpYb5mm_hk" target="_blank" rel="noopener">▶ Day 2 쇼츠</a>
-          <a class="go" href="https://youtube.com/shorts/Qrlhh_aTx68" target="_blank" rel="noopener">▶ Day 3 쇼츠</a>
-          <a class="go" href="https://youtube.com/shorts/CjbLQYBG0qs" target="_blank" rel="noopener">▶ Day 4 쇼츠</a>
-          <a class="go" href="https://youtube.com/shorts/e_Up7pMJD6Q" target="_blank" rel="noopener">▶ Day 5 쇼츠</a>
-        </nav>
-      </article>
-
-      <!-- 4. 꼬마야 비켜 줄게! -->
+      <!-- 1. 꼬마야 비켜 줄게! (최신) -->
       <article class="card">
         <a class="card-main" href="./animal-jam/day1.html" aria-label="《꼬마야 비켜 줄게!》 플레이 — 최신 Day 1">
           <div class="cover">
-            <span class="ribbon"><span class="dot" aria-hidden="true"></span>PLAYABLE · Day 1</span>
-            <img src="assets/covers/animal-jam-day1.jpg" width="640" height="360" alt="《꼬마야 비켜 줄게!》 — 6×6 돌바닥 위 동물들을 밀어 빨간 우비 꼬마가 열린 돌담 출구로 나갈 길을 만드는 퍼즐" loading="lazy" decoding="async">
+            <div class="badges">
+              <span class="badge badge-new">NEW</span>
+              <span class="badge badge-play"><span class="dot" aria-hidden="true"></span>PLAYABLE · Day 1</span>
+            </div>
+            <img src="assets/covers/animal-jam-day1.jpg" width="640" height="360" alt="《꼬마야 비켜 줄게!》 — 6×6 돌바닥 위 동물들을 밀어 빨간 우비 꼬마가 열린 돌담 출구로 나갈 길을 만드는 퍼즐" decoding="async" fetchpriority="high">
           </div>
           <div class="body">
             <div class="title-row">
-              <h2>《꼬마야 비켜 줄게!》</h2>
+              <h3>《꼬마야 비켜 줄게!》</h3>
               <span class="genre">슬라이딩 퍼즐</span>
             </div>
             <p class="desc">6×6 구아슈 동화 정원 돌담 마당. 동물들만 가로·세로로 밀어서 빨간 우비 꼬마가 2행 열린 돌담 출구 밖으로 걸어 나갈 길을 만드는 슬라이딩 탈출 퍼즐. Day 1은 뮤즈 화풍의 잉크+구아슈 화면, 열린 돌담 출구와 구아슈 정원 배경, 바닥색·가동범위 점선, 숨쉬기·걷기 모션, 4개 스테이지로 시작합니다.</p>
             <ul class="meta">
-              <li>6×6 슬라이딩 퍼즐</li>
-              <li>4스테이지 (최소 3·5·7·8수)</li>
-              <li>AUTO DEMO · Web Audio</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>6×6 슬라이딩 퍼즐</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>4스테이지 (최소 3·5·7·8수)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>AUTO DEMO · Web Audio</li>
             </ul>
           </div>
         </a>
         <nav class="chips" aria-label="《꼬마야 비켜 줄게!》 회차 선택">
-          <a class="is-latest" href="./animal-jam/day1.html">Day 1 최신</a>
-          <a class="go" href="https://youtube.com/shorts/dhWeEXcuDWo" target="_blank" rel="noopener">▶ Day 1 쇼츠</a>
+          <a class="chip chip--latest" href="./animal-jam/day1.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            Day 1 최신
+          </a>
+          <a class="chip chip--ext" href="https://youtube.com/shorts/dhWeEXcuDWo" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            Day 1 쇼츠
+          </a>
+        </nav>
+      </article>
+
+      <!-- 2. 하류인생 -->
+      <article class="card">
+        <a class="card-main" href="./haryu-life/" aria-label="《하류인생》 플레이 — 최신 Day 4">
+          <div class="cover">
+            <div class="badges">
+              <span class="badge badge-play"><span class="dot" aria-hidden="true"></span>PLAYABLE · Day 1~4</span>
+            </div>
+            <img src="assets/covers/haryu-life.jpg" width="640" height="360" alt="《하류인생》 — 장군이 쏜 미사일을 손바닥으로 반사하는 화면" loading="lazy" decoding="async">
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h3>《하류인생》</h3>
+              <span class="genre">패링 액션</span>
+            </div>
+            <p class="desc">1인칭 시점에서 날아오는 술병·벽돌·칼·미사일을 맨손으로 쳐내는 B급 패링 액션. 탭·꾹·빠른 탭·반사로 4종을 받아치고 콤보로 점수를 쌓으세요.</p>
+            <ul class="meta">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>랜덤 4종 패링</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>레벨 가속</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>최고 점수 저장</li>
+            </ul>
+          </div>
+        </a>
+        <nav class="chips" aria-label="《하류인생》 회차 선택">
+          <a class="chip" href="./haryu-life/day1.html">Day 1</a>
+          <a class="chip" href="./haryu-life/day2.html">Day 2</a>
+          <a class="chip" href="./haryu-life/day3.html">Day 3</a>
+          <a class="chip chip--latest" href="./haryu-life/day4.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            Day 4 최신
+          </a>
+        </nav>
+      </article>
+
+      <!-- 3. 우주 고양이 택배 대모험 -->
+      <article class="card">
+        <a class="card-main" href="./space-cat/" aria-label="《우주 고양이 택배 대모험》 플레이 — Day 5 FINAL">
+          <div class="cover">
+            <div class="badges">
+              <span class="badge badge-play"><span class="dot" aria-hidden="true"></span>PLAYABLE · Day 5 FINAL</span>
+            </div>
+            <img src="assets/covers/space-cat.jpg" width="640" height="360" alt="《우주 고양이 택배 대모험》 — 별빛 우주와 행성, 초승달" loading="lazy" decoding="async">
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h3>《우주 고양이 택배 대모험》</h3>
+              <span class="genre">아케이드</span>
+            </div>
+            <p class="desc">우주 고양이 택배 기사가 별빛 우주를 누비며 황금 별과 보너스 상자를 모읍니다. 에너지 실드와 별 자석으로 운석을 뚫고 배달을 완료하세요.</p>
+            <ul class="meta">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>에너지 실드 · 별 자석</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>9단계 레벨업</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>최고 점수 저장</li>
+            </ul>
+          </div>
+        </a>
+        <nav class="chips" aria-label="《우주 고양이 택배 대모험》 회차 선택">
+          <a class="chip" href="./space-cat/day2.html">Day 2</a>
+          <a class="chip" href="./space-cat/day3.html">Day 3</a>
+          <a class="chip" href="./space-cat/day4.html">Day 4</a>
+          <a class="chip chip--latest" href="./space-cat/day5.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            Day 5 FINAL
+          </a>
+        </nav>
+      </article>
+
+      <!-- 4. 퇴근길 지하철 자리 사수전 -->
+      <article class="card">
+        <a class="card-main" href="./subway-seat/" aria-label="《퇴근길 지하철 자리 사수전》 플레이 — 최신 Day 5 FINAL">
+          <div class="cover">
+            <div class="badges">
+              <span class="badge badge-play"><span class="dot" aria-hidden="true"></span>PLAYABLE · Day 1~5 완결 플레이 가능</span>
+            </div>
+            <img src="assets/covers/subway-seat-day1.jpg" width="640" height="360" alt="《퇴근길 지하철 자리 사수전》 — 2호선 7석 열차, 내릴 줄 알았지?! 페이크에 낚이면 하트 -1" loading="lazy" decoding="async">
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h3>《퇴근길 지하철 자리 사수전》</h3>
+              <span class="genre">눈치 아케이드</span>
+            </div>
+            <p class="desc">퇴근길 2호선 7석 열차. 하차 시그널(지퍼·이어폰·폰·들썩)을 눈치 채고 문이 열리기 전 0.3초 안에 빈자리에 착석하는 순발력 아케이드. 페이크 “내릴 줄 알았지?!”를 조심하세요. Day 2부터 페이크 장인 낚시와 양보 보너스(하트 +1·점수 ×2)가, Day 3부터 빌런 3종(백팩러·스피드 할머니·통화러)과 엉덩방아가, Day 4부터 5초마다 레벨 업·급정거·환승 러시와 최고 점수 자동 저장이, Day 5 FINAL에서는 타이틀 화면·지하철 안내방송·종점 완주가 추가됩니다.</p>
+            <ul class="meta">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>7석 열차 · 시그널 4종</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>0.3초 착석 창</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>AUTO DEMO</li>
+            </ul>
+          </div>
+        </a>
+        <nav class="chips" aria-label="《퇴근길 지하철 자리 사수전》 회차 선택">
+          <a class="chip" href="./subway-seat/day1.html">Day 1</a>
+          <a class="chip" href="./subway-seat/day2.html">Day 2</a>
+          <a class="chip" href="./subway-seat/day3.html">Day 3</a>
+          <a class="chip" href="./subway-seat/day4.html">Day 4</a>
+          <a class="chip chip--latest" href="./subway-seat/day5.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            Day 5 FINAL 최신
+          </a>
+          <a class="chip chip--ext" href="https://youtube.com/shorts/HKFMkA7KSDQ" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            Day 1 쇼츠
+          </a>
+          <a class="chip chip--ext" href="https://youtube.com/shorts/tbpYb5mm_hk" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            Day 2 쇼츠
+          </a>
+          <a class="chip chip--ext" href="https://youtube.com/shorts/Qrlhh_aTx68" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            Day 3 쇼츠
+          </a>
+          <a class="chip chip--ext" href="https://youtube.com/shorts/CjbLQYBG0qs" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            Day 4 쇼츠
+          </a>
+          <a class="chip chip--ext" href="https://youtube.com/shorts/e_Up7pMJD6Q" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+            Day 5 쇼츠
+          </a>
         </nav>
       </article>
 
@@ -402,5 +607,47 @@
   </footer>
 
 </div>
+
+<noscript><style>.theme-wrap { display: none; }</style></noscript>
+<script>
+/* 화면 테마 3택: 시스템 / 밝게 / 어둡게 — localStorage 저장 + 시스템 변경 추종 */
+(function(){
+  var KEY = 'dive-do-hub-theme';
+  var root = document.documentElement;
+  var meta = document.getElementById('theme-color');
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.theme-btn'));
+
+  function read() {
+    try {
+      var v = localStorage.getItem(KEY);
+      if (v === 'light' || v === 'dark' || v === 'system') return v;
+    } catch (e) {}
+    return 'system';
+  }
+  function apply(pref) {
+    var dark = pref === 'dark' || (pref === 'system' && mq && mq.matches);
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    root.setAttribute('data-theme-pref', pref);
+    root.style.colorScheme = dark ? 'dark' : 'light';
+    if (meta) meta.setAttribute('content', dark ? '#121821' : '#F7F9FC');
+    btns.forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-theme-choice') === pref ? 'true' : 'false');
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var pref = b.getAttribute('data-theme-choice');
+      try { localStorage.setItem(KEY, pref); } catch (e) {}
+      apply(pref);
+    });
+  });
+  if (mq) {
+    if (mq.addEventListener) mq.addEventListener('change', function(){ if (read() === 'system') apply('system'); });
+    else if (mq.addListener) mq.addListener(function(){ if (read() === 'system') apply('system'); });
+  }
+  apply(read());
+})();
+</script>
 </body>
 </html>
