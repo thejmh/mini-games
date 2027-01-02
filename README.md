@@ -13,6 +13,7 @@
 | `/haryu-life/` | 《하류인생》 — B급 손바닥 패링 | **Day 1~4 공개** (`index.html` → Day 4) | `thejmh/haryu-life` |
 | `/space-cat/` | 《우주 고양이 택배 대모험》 — 우주 아케이드 | **Day 2~5 공개 (Day 5 FINAL)** | `thejmh/spacecatdelivery` |
 | `/subway-seat/` | 《퇴근길 지하철 자리 사수전》 — 7석 열차 눈치·순발력 아케이드 | **Day 1~5 공개 (Day 5 FINAL · 완결)** (`index.html` → Day 5) | `work/subway-seat` |
+| `/animal-jam/` | 《꼬마야 비켜 줄게!》 — 6×6 구아슈 돌담 슬라이딩 탈출 퍼즐 | **Day 1 공개** (`day1.html` + `assets_v3/`) | `work/animal-jam` |
 
 ### /subway-seat/
 
@@ -28,6 +29,13 @@
 - **Day 4 쇼츠**: <https://youtube.com/shorts/CjbLQYBG0qs> (채널 `dive do`, 2026-12-31 공개)
 - **Day 5 FINAL 쇼츠**: <https://youtube.com/shorts/e_Up7pMJD6Q> (채널 `dive do`, 2027-01-01 공개) — 시리즈 완결 (Day 1~5)
 - 새 Day 공개 시: `cp work/subway-seat/dayN.html work/mini-games/subway-seat/` → `subway-seat/index.html`의 리다이렉트를 `dayN.html`로 변경 → 허브 카드 칩에 `Day N` 추가 → `main`·`gh-pages` 푸시.
+
+### /animal-jam/
+
+- 《꼬마야 비켜 줄게!》 — 6×6 구아슈 동화 정원 돌담 마당에서 동물들만 가로·세로로 밀어, 빨간 우비 꼬마가 2행 열린 돌담 출구 밖으로 걸어 나갈 길을 만드는 슬라이딩 탈출 퍼즐.
+- **Day 1 공개**: <https://thejmh.github.io/mini-games/animal-jam/day1.html> · 뮤즈 화풍 탄생(잉크+구아슈) · 열린 돌담 출구 · 바닥색/가동범위 점선 · 숨쉬기 & 스텝 모션 · 4스테이지(PAR 3·5·7·8) · `?demo=1` 자동 시연 · 커버 `assets/covers/animal-jam-day1.jpg`
+- 구성 파일: `animal-jam/day1.html` + `animal-jam/assets_v3/` (WebP 12개, 상대 경로 `assets_v3/...` 참조 — 폴더 구조 유지 필수)
+- 새 Day 공개 시: `cp work/animal-jam/dayN-release/index.html work/mini-games/animal-jam/dayN.html` → `cp work/animal-jam/dayN-release/assets_v3/*.webp work/mini-games/animal-jam/assets_v3/` → 허브 카드 칩에 `Day N` 추가 → `main`·`gh-pages` 푸시.
 
 ## 기존 저장소와의 관계
 
